@@ -252,3 +252,5 @@ Never commit `.env` or Salesforce secrets.
 ## Notes
 
 This repository is intentionally designed as an assignment-grade starter. For a larger production application, use a persistent session store instead of Express's in-memory session store, add stronger validation and audit logging, and use a managed secret store.
+
+G.Naveen Kumar, Full Stack Developer, CSE Graduate
