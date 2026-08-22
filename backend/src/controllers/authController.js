@@ -68,6 +68,10 @@ export async function callback(req, res, next) {
       );
     });
   } catch (error) {
+    console.error('SALESFORCE CALLBACK ERROR:', error);
+    console.error('SALESFORCE ERROR RESPONSE:', error.response?.data);
+    console.error('SALESFORCE ERROR STATUS:', error.response?.status);
+
     next(error);
   }
 }
