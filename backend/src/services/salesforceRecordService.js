@@ -5,7 +5,7 @@ import { assertObject, soqlFields } from '../config/objects.js';
 import { refreshAccessToken } from './salesforceAuthService.js';
 
 const salesforceHttpsAgent = new https.Agent({
-  family: 6
+  family: 4
 });
 
 function instanceApiUrl(session) {
