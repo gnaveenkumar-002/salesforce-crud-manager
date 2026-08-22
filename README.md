@@ -249,6 +249,31 @@ Never commit `.env` or Salesforce secrets.
 - [ ] Logout works
 - [ ] Production callback URL works
 
+
+## Live Demo
+
+Frontend:
+
+https://frontend-three-gules-58.vercel.app
+
+Backend:
+
+https://salesforce-crud-manager-z330.onrender.com
+
+Health Check:
+
+https://salesforce-crud-manager-z330.onrender.com/health
+
+OAuth Login:
+
+https://salesforce-crud-manager-z330.onrender.com/auth/login
+
+The application is deployed using:
+
+- Frontend: Vercel
+- Backend: Render
+- Salesforce: Salesforce REST API
+
 ## Notes
 
 This repository is intentionally designed as an assignment-grade starter. For a larger production application, use a persistent session store instead of Express's in-memory session store, add stronger validation and audit logging, and use a managed secret store.
