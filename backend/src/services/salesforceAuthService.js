@@ -1,10 +1,7 @@
 import axios from 'axios';
 import crypto from 'crypto';
-import https from 'https';
 import { salesforceConfig, requireSalesforceConfig } from '../config/salesforce.js';
-const salesforceHttpsAgent = new https.Agent({
-  family: 6
-});
+
 // Temporary in-memory storage for PKCE verifiers.
 // Good for local development / assignment.
 // For production, use a database or server-side session store.
@@ -24,25 +21,18 @@ function generateCodeChallenge(codeVerifier) {
 export function buildAuthorizationUrl(state) {
   requireSalesforceConfig();
 
-  // 1. Generate PKCE verifier
   const codeVerifier = generateCodeVerifier();
 
-  // 2. Generate PKCE challenge from verifier
   const codeChallenge = generateCodeChallenge(codeVerifier);
 
-  // 3. Store verifier against OAuth state
   pkceStore.set(state, codeVerifier);
 
   const params = new URLSearchParams({
     response_type: 'code',
     client_id: salesforceConfig.clientId,
     redirect_uri: salesforceConfig.redirectUri,
-
     scope: 'api refresh_token',
-
     state,
-
-    // PKCE
     code_challenge: codeChallenge,
     code_challenge_method: 'S256'
   });
@@ -53,39 +43,32 @@ export function buildAuthorizationUrl(state) {
 export async function exchangeCodeForTokens(code, state) {
   requireSalesforceConfig();
 
-  // Retrieve the PKCE verifier that belongs to this OAuth request
   const codeVerifier = pkceStore.get(state);
 
   if (!codeVerifier) {
     throw new Error('PKCE code verifier not found or expired');
   }
 
-  // Prevent reuse
   pkceStore.delete(state);
 
   const body = new URLSearchParams({
     grant_type: 'authorization_code',
     code,
-
     client_id: salesforceConfig.clientId,
     client_secret: salesforceConfig.clientSecret,
-
     redirect_uri: salesforceConfig.redirectUri,
-
-    // PKCE
     code_verifier: codeVerifier
   });
 
   const { data } = await axios.post(
-  `${salesforceConfig.loginUrl}/services/oauth2/token`,
-  body,
-  {
-    httpsAgent: salesforceHttpsAgent,
-    headers: {
-      'Content-Type': 'application/x-www-form-urlencoded'
+    `${salesforceConfig.loginUrl}/services/oauth2/token`,
+    body,
+    {
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded'
+      }
     }
-  }
-);
+  );
 
   return data;
 }
@@ -101,14 +84,14 @@ export async function refreshAccessToken(refreshToken) {
   });
 
   const { data } = await axios.post(
-  `${salesforceConfig.loginUrl}/services/oauth2/token`,
-  body,
-  {
-    httpsAgent: salesforceHttpsAgent,
-    headers: {
-      'Content-Type': 'application/x-www-form-urlencoded'
+    `${salesforceConfig.loginUrl}/services/oauth2/token`,
+    body,
+    {
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded'
+      }
     }
-  }
-);
+  );
+
   return data;
 }
