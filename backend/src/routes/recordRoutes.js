@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import * as controller from '../controllers/recordController.js';
+const router = Router();
+router.get('/objects', controller.objects);
+router.get('/:object', controller.list);
+router.get('/:object/:id', controller.get);
+router.post('/:object', controller.create);
+router.put('/:object/:id', controller.update);
+router.delete('/:object/:id', controller.remove);
+export default router;
